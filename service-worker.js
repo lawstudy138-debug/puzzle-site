@@ -1,12 +1,12 @@
 const CACHE_NAME = 'puzzle-cache-v1';
 const OFFLINE_URLS = [
-  '/',
-  '/index.html',
-  '/styles.css',
-  '/script.js',
-  '/manifest.json',
-  '/icon-192.png',
-  '/icon-512.png'
+  './',
+  'index.html',
+  'styles.css',
+  'script.js',
+  'manifest.json',
+  'icon-192.png',
+  'icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -30,12 +30,11 @@ self.addEventListener('fetch', (event) => {
     caches.match(event.request).then(resp => {
       if (resp) return resp;
       return fetch(event.request).then(res => {
-        // put fetched copy into cache for next time
         return caches.open(CACHE_NAME).then(cache => {
           try { cache.put(event.request, res.clone()); } catch(e) {}
           return res;
         });
       });
-    }).catch(() => caches.match('/index.html'))
+    }).catch(() => caches.match('./index.html'))
   );
 });
