@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sliding Puzzle (4x4) - PUZZLE Game</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>PUZZLE Game — 4×4 Sliding Puzzle</h1>
+      <div class="info">
+        <div>Moves: <span id="moves">0</span></div>
+        <div>Time: <span id="time">00:00</span></div>
+        <div>Best: <span id="best">—</span></div>
+      </div>
+    </header>
+
+    <main>
+      <div id="board" class="board"></div>
+
+      <div class="controls">
+        <button id="shuffleBtn">Shuffle</button>
+        <button id="resetBtn">Reset</button>
+        <label>
+          Size:
+          <select id="sizeSelect">
+            <option value="3">3×3</option>
+            <option value="4" selected>4×4</option>
+            <option value="5">5×5</option>
+          </select>
+        </label>
+      </div>
+    </main>
+
+    <div id="message" class="message hidden">
+      <div class="message-box">
+        <h2>Congratulations! 🎉</h2>
+        <p id="msgText"></p>
+        <button id="closeMsg">Close</button>
+      </div>
+    </div>
+
+    <footer>
+      <small>Click or tap tiles to move. Arrow keys also work. Saves best score in localStorage.</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

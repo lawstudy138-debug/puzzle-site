@@ -1,0 +1,92 @@
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --accent:#3b82f6;
+  --tile:#e6eefc;
+  --text:#e6eefc;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+  background:linear-gradient(180deg,#071022 0%, #0b1830 100%);
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.app{
+  width:100%;
+  max-width:760px;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:16px;
+}
+h1{font-size:1.1rem;margin:0}
+.info{display:flex;gap:12px;font-size:0.95rem;align-items:center}
+.board{
+  background:rgba(255,255,255,0.03);
+  padding:12px;
+  border-radius:12px;
+  display:grid;
+  gap:8px;
+  justify-items:stretch;
+  align-items:stretch;
+  margin-bottom:12px;
+  transition:width 0.2s, height 0.2s;
+}
+.tile{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--tile);
+  color:#0b1220;
+  font-weight:700;
+  font-size:1.4rem;
+  border-radius:8px;
+  cursor:pointer;
+  user-select:none;
+  transition:transform 0.15s, box-shadow 0.15s;
+  box-shadow:0 4px 8px rgba(2,6,23,0.4);
+}
+.tile:active{transform:scale(0.98)}
+.tile.empty{
+  background:transparent;
+  box-shadow:none;
+  cursor:default;
+}
+.controls{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  margin-bottom:10px;
+}
+button,select{
+  padding:8px 12px;
+  border-radius:8px;
+  border:none;
+  background:var(--accent);
+  color:white;
+  cursor:pointer;
+  font-weight:600;
+}
+select{background:#111827;color:var(--text)}
+.message{
+  position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(2,6,23,0.6);
+}
+.hidden{display:none}
+.message-box{
+  background:var(--card);padding:20px;border-radius:12px;text-align:center;min-width:260px;
+}
+footer{margin-top:8px;font-size:0.85rem;color:#bcd0ff88}
+@media (max-width:520px){
+  .tile{font-size:1.05rem}
+  header{flex-direction:column;align-items:flex-start;gap:8px}
+}
